@@ -39,15 +39,15 @@ public class BetterFOVEffects implements ModInitializer {
 	public void onInitialize() {
 		VanillaOptionsAPI.register(Identifier.fromNamespaceAndPath(MOD_ID, "mode"), OptionsMenuLocation.ACCESSIBILITY, BetterFOVEffects::mode);
 
-		if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
-			CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
-				dispatcher.register(Commands.literal("betterfov-motion").then(Commands.argument("x", DoubleArgumentType.doubleArg()).then(Commands.argument("y", DoubleArgumentType.doubleArg()).then(Commands.argument("z", DoubleArgumentType.doubleArg()).executes(context -> {
-					context.getSource().getPlayerOrException().setDeltaMovement(DoubleArgumentType.getDouble(context, "x"), DoubleArgumentType.getDouble(context, "y"), DoubleArgumentType.getDouble(context, "z"));
-					context.getSource().getPlayerOrException().syncVelocity = true;
-					context.getSource().sendSuccess(() -> Component.literal("Set motion"), false);
-					return 1;
-				})))));
-			});
-		}
+//		if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+//			CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+//				dispatcher.register(Commands.literal("betterfov-motion").then(Commands.argument("x", DoubleArgumentType.doubleArg()).then(Commands.argument("y", DoubleArgumentType.doubleArg()).then(Commands.argument("z", DoubleArgumentType.doubleArg()).executes(context -> {
+//					context.getSource().getPlayerOrException().setDeltaMovement(DoubleArgumentType.getDouble(context, "x"), DoubleArgumentType.getDouble(context, "y"), DoubleArgumentType.getDouble(context, "z"));
+//					context.getSource().getPlayerOrException().syncVelocity = true;
+//					context.getSource().sendSuccess(() -> Component.literal("Set motion"), false);
+//					return 1;
+//				})))));
+//			});
+//		}
 	}
 }

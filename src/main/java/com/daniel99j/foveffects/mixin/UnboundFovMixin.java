@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Camera.class)
 public abstract class UnboundFovMixin {
-	@WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(FFF)F"), method = "tickFov")
+	@WrapOperation(at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F"), method = "tickFov")
 	private float better2(float value, float min, float max, Operation<Float> original) {
 		if(BetterFOVEffects.mode().get().isEnabled()) {
 			float maximum = Math.min((float) Minecraft.getInstance().options.fov().get() * value, 160) / Minecraft.getInstance().options.fov().get();

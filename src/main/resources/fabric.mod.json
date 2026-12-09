@@ -23,7 +23,7 @@
 		"better-fov-effects.mixins.json"
 	],
 	"depends": {
-		"minecraft": "~26.3",
+		"minecraft": "~26.4",
 		"fabric-api": "*"
 	}
 }
