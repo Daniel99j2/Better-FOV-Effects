@@ -14,7 +14,8 @@ public enum ModMode {
     OFF(0, "options.betterfov.mode.off", () -> false),
     ON(1, "options.betterfov.mode.on", () -> true),
     ELYTRA_ONLY(2, "options.betterfov.mode.elytra", () -> Minecraft.getInstance().player != null && Minecraft.getInstance().player.isFallFlying()),
-    FAST_MOVEMENT(3, "options.betterfov.mode.fast", () -> true);
+    FAST_MOVEMENT(3, "options.betterfov.mode.fast", () -> true),
+    FAST_NO_MODIFIERS(4, "options.betterfov.mode.fast_no_modifiers", () -> true);
 
     private final int id;
     private final Component caption;
